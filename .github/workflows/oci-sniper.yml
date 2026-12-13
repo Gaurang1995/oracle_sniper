@@ -67,3 +67,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow disable oci-sniper.yml --repo "${{ github.repository }}"
+
+      - name: Queue the next scan in 5 minutes (no capacity yet)
+        if: steps.snipe.outputs.retry == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 300
+          gh workflow run oci-sniper.yml --repo "${{ github.repository }}"
