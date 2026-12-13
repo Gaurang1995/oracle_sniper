@@ -368,6 +368,9 @@ def run():
 
         if time.time() + wait > deadline:
             log(f"No capacity this run ({attempt} attempt(s)). Next scheduled run will retry.")
+            # Tell GitHub Actions that this was an expected no-capacity result.
+            # The workflow waits briefly, then queues the next scan.
+            set_github_output("retry", "true")
             return
         time.sleep(wait)
 
